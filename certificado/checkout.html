@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pagamento - Parceiro do Microempreendedor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Serviço privado de emissão do CCMEI com 30 dias de suporte por e-mail para o MEI.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f5f5f5; color: #111827; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: #005aa9; }
+    .topo-header { background: #fff; border-bottom: 1px solid #e0e0e0; height: 52px; display: flex; align-items: center; padding: 0 16px; justify-content: space-between; }
+    .topo-logo img { height: 30px; width: auto; }
+    .topo-header-right { display: flex; align-items: center; gap: 14px; }
+    .topo-icon { display: none; }
+    .btn-entrar { background: #1351B4; color: #fff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .menu-bar { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 9px 16px; font-size: 13px; color: #333; display: flex; align-items: center; gap: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .breadcrumb { background: #f8f8f8; border-bottom: 1px solid #e0e0e0; padding: 7px 16px; font-size: 12px; color: #555; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .breadcrumb a { color: #1351B4; }
+    .dados-block { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 12px 16px; margin: 12px; font-size: 14px; }
+    .dados-block p { margin-bottom: 3px; color: #333; }
+    .dados-block p:last-child { margin-bottom: 0; }
+    .dados-block strong { color: #1c1c1c; }
+    .hero-wrap { padding: 0 12px 12px; }
+    .hero-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; overflow: hidden; }
+    .hero-header { padding: 10px 14px 6px; font-size: 16px; font-weight: 700; color: #071D41; text-align: center; }
+    .carousel-container { position: relative; overflow: hidden; background: #f9fafb; }
+    .carousel-wrapper { display: flex; transition: transform 0.45s ease-in-out; will-change: transform; }
+    .carousel-slide { min-width: 100%; }
+    .carousel-slide img { width: 100%; height: auto; object-fit: cover; }
+    .carousel-indicators { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 10; }
+    .carousel-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.8); cursor: pointer; transition: all 0.3s; }
+    .carousel-dot.active { background: #fff; transform: scale(1.2); }
+    .main { padding: 0 12px; }
+    .panel { background: #fff; border: 1px solid #d4d4d4; border-radius: 2px; }
+    .panel-header { padding: 9px 12px; border-bottom: 1px solid #e5e5e5; background: #f9fafb; font-size: 13px; font-weight: 600; color: #1f2933; word-break: break-word; }
+    .panel-body { padding: 10px 12px 14px; font-size: 13px; }
+    .result-title { font-size: 13px; color: #374151; margin-bottom: 8px; }
+    .result-card { border: 1px solid #d4d4d4; background: #fdfdfd; }
+    .result-card-header { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; font-size: 13px; font-weight: 600; color: #1f2933; word-break: break-word; }
+    .field-row { display: flex; border-top: 1px solid #f1f1f1; }
+    .field-label { width: 42%; padding: 7px 8px; font-size: 11px; background: #f9fafb; color: #6b7280; text-transform: uppercase; flex-shrink: 0; word-break: break-word; }
+    .field-value { width: 58%; padding: 7px 8px; font-size: 12px; color: #111827; word-break: break-word; }
+    .cta-wrap { padding: 12px; }
+    .cta-card { background: #fff; border: 1px solid #d4d4d4; border-top: 3px solid #005aa9; border-radius: 0 0 4px 4px; padding: 18px 16px 20px; text-align: center; }
+    .cta-title { font-size: 16px; font-weight: 700; color: #071D41; margin-bottom: 6px; }
+    .cta-sub { font-size: 13px; color: #374151; margin-bottom: 16px; line-height: 1.6; }
+    .btn-blue { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 20px; border-radius: 999px; border: none; background: #005aa9; color: #fff; font-size: 15px; font-weight: 700; text-transform: uppercase; cursor: pointer; letter-spacing: .3px; -webkit-tap-highlight-color: transparent; }
+    .btn-blue:active { background: #004a8f; }
+    .cta-secure { margin-top: 10px; font-size: 11px; color: #6b7280; }
+    .cta-secure span { color: #005aa9; font-weight: 600; }
+    .logo-final { padding: 12px; text-align: center; }
+    .logo-final img { max-width: 100%; height: auto; display: inline-block; }
+    .support-section { padding: 0 12px 20px; }
+    .support-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; padding: 14px 16px; text-align: center; }
+    .support-card p { font-size: 13px; color: #374151; margin-bottom: 6px; }
+    .support-card a { font-size: 14px; font-weight: 700; color: #005aa9; text-decoration: underline; word-break: break-all; }
+    .footer-text { padding: 0 12px 24px; font-size: 11px; color: #6b7280; text-align: center; line-height: 1.6; }
+    @media (min-width: 768px) {
+      .topo-icon { display: inline-flex; }
+      .dados-block { margin: 14px 24px; }
+      .hero-wrap, .main, .cta-wrap, .logo-final, .support-section, .footer-text { max-width: 1100px; margin: 0 auto; }
+      .field-label { width: 40%; font-size: 11px; }
+      .field-value { width: 60%; font-size: 13px; }
+      .btn-blue { font-size: 16px; }
+      .topo-header, .menu-bar, .breadcrumb { padding-left: 24px; padding-right: 24px; }
+    }
+    .checkout-wrap { max-width: 580px; margin: 0 auto; padding: 16px 12px 48px; }
+    .checkout-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+    .form-area { padding: 20px 16px; }
+    .f-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #111827; }
+    .f-sub { font-size: 13px; color: #4b5563; margin-bottom: 20px; }
+    .id-card { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .id-nome { font-size: 15px; font-weight: 700; color: #111827; word-break: break-word; }
+    .id-cnpj, .id-email { font-size: 13px; color: #4b5563; margin-top: 4px; word-break: break-all; }
+    .id-badge { margin-top: 8px; display: inline-block; background: #dcfce7; color: #16a34a; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .metodo { border: 2px solid #1351B4; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; background: #eff6ff; }
+    .metodo-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #1351B4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .metodo-radio::after { content: ''; width: 8px; height: 8px; background: #1351B4; border-radius: 50%; }
+    .metodo-info h4 { font-size: 14px; font-weight: 700; color: #111827; }
+    .metodo-info p { font-size: 12px; color: #4b5563; margin-top: 2px; }
+    .badge-green { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #16a34a; flex-shrink: 0; }
+    .dados-pedido { border: 1.5px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 18px; width: 100%; }
+    .dados-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    .dados-row:last-child { border-bottom: none; }
+    .dados-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .5px; flex-shrink: 0; min-width: 60px; }
+    .dados-valor { font-size: 13px; font-weight: 600; color: #111827; text-align: right; word-break: break-word; margin-left: 10px; }
+    .dados-valor.big { color: #1351B4; font-size: 18px; font-weight: 800; }
+    .btn-next { width: 100%; padding: 15px; background: #1351B4; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+    .btn-next:active { background: #0f3e8f; }
+    .btn-next:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .parabens { display: none; text-align: center; padding: 28px 20px; }
+    .parabens h3 { font-size: 18px; font-weight: 800; color: #1351B4; margin-bottom: 8px; }
+    .spin { width: 34px; height: 34px; border: 3px solid #e2e8f0; border-top-color: #1351B4; border-radius: 50%; animation: spin .8s linear infinite; margin: 14px auto 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pix-area { display: none; padding: 0 16px 24px; }
+    .pix-timer { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px; font-size: 12px; color: #92400e; font-weight: 600; margin-bottom: 14px; }
+    .qr-box { text-align: center; margin-bottom: 14px; }
+    .qr-box p { font-size: 11px; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+    .qr-box img { width: 180px; height: 180px; border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; background: #fff; }
+    .aviso-pix { display: flex; gap: 8px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 10px 12px; font-size: 11px; color: #1e40af; text-align: left; margin-bottom: 14px; line-height: 1.6; }
+    .code-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .code-label-row span { font-size: 11px; font-weight: 700; color: #4b5563; text-transform: uppercase; letter-spacing: .5px; }
+    .btn-inline { background: none; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #1351B4; cursor: pointer; }
+    .code-box { width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 11px; font-family: monospace; color: #4b5563; word-break: break-all; line-height: 1.5; margin-bottom: 12px; cursor: pointer; }
+    .btn-copiar { width: 100%; padding: 14px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .btn-copiar.ok { background: #15803d; }
+    .aguardando { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #64748b; }
+    .spinner { width: 13px; height: 13px; border: 2px solid #e2e8f0; border-top-color: #1351B4; border-radius: 50%; animation: spin 1s linear infinite; }
+    .pago { display: none; text-align: center; padding: 28px 20px; }
+    .pago-icon { width: 64px; height: 64px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; color: #16a34a; font-size: 26px; font-weight: 800; }
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+    /* modo PIX: so timer, QR, aviso e copia e cola, centralizado */
+    body.pix-mode .topo-header, body.pix-mode .menu-bar, body.pix-mode .breadcrumb, body.pix-mode .logo-final, body.pix-mode .support-section, body.pix-mode .footer-text { display: none; }
+    body.pix-mode { background: #fff; }
+    body.pix-mode .checkout-wrap { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px 12px; }
+    body.pix-mode .checkout-card { width: 100%; max-width: 420px; box-shadow: none; }
+    body.pix-mode .pix-area { padding: 8px 4px 16px; }
+    body.pix-mode .qr-box img { margin: 0 auto; }
+  </style>
+</head>
+<body>
+<div class="topo-header">
+  <div class="topo-logo"><strong style="font-size:17px;color:#005aa9;">Parceiro do Microempreendedor</strong></div>
+  <div class="topo-header-right">
+    <span class="topo-icon" style="align-items:center;gap:4px;font-size:12px;color:#555;font-weight:600;">PT <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width:12px;height:12px;" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+    <span class="topo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="color:#1351B4;width:16px;height:16px;" fill="currentColor"><path d="M448 256c0-106-86-192-192-192V448c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg></span>
+    
+  </div>
+</div>
+<div class="menu-bar">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="color:#1351B4;width:15px;height:15px;flex-shrink:0;" fill="currentColor"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+  Emissão do CCMEI + 30 dias de suporte
+</div>
+<div class="breadcrumb">
+  <a href="index.html">Início</a> <span>›</span> <strong>Pagamento</strong>
+</div>
+<div class="checkout-wrap">
+  <div class="checkout-card">
+    <div class="form-area">
+      <div class="f-title">Dados da empresa (MEI)</div>
+      <div class="f-sub">Confirme antes de fazer o pagamento</div>
+      <div class="metodo">
+        <div class="metodo-radio"></div>
+        <div class="metodo-info"><h4>PIX</h4><p>Aprovação instantânea</p></div>
+        <div class="badge-green">Disponível</div>
+      </div>
+      <div class="dados-pedido">
+        <div class="dados-row"><span class="dados-label">Produto</span><span class="dados-valor">Serviço privado de emissão do CCMEI + 30 dias de suporte + 2 bônus</span></div>
+        <div class="dados-row"><span class="dados-label">Nome</span><span class="dados-valor" id="dp-nome">—</span></div>
+        <div class="dados-row"><span class="dados-label">CNPJ</span><span class="dados-valor" id="dp-cnpj">—</span></div>
+        <div class="dados-row"><span class="dados-label">Situação</span><span class="dados-valor" style="color:#15803d;">ATIVA</span></div>
+        <div class="dados-row"><span class="dados-label">E-mail</span><span class="dados-valor" id="dp-email">—</span></div>
+        <div class="dados-row"><span class="dados-label">Valor do serviço</span><span class="dados-valor">R$ 97,00</span></div>
+        <div class="dados-row"><span class="dados-label">Total</span><span class="dados-valor big">R$ 97,00</span></div>
+        <div class="dados-row" style="border-bottom:none;">
+          <span class="dados-label">Recebedor</span>
+          <span class="dados-valor" style="font-size:12px;color:#64748b;"><span id="rec-nome1">Nome do gateway de pagamento</span></span>
+        </div>
+      </div>
+      <button class="btn-next" id="btn-gerar" onclick="alert('Prévia: o pagamento está desligado.')">Gerar meu PIX agora</button>
+    </div>
+    <div class="parabens" id="parabens">
+      <h3>Gerando seu PIX...</h3>
+      <p>Aguarde um instante</p>
+      <div class="spin"></div>
+    </div>
+    <div class="pix-area" id="pix-area">
+      <div class="pix-timer">PIX expira em <span id="timer">60:00</span></div>
+      <div class="qr-box">
+        <p>Escaneie com o app do seu banco</p>
+        <img id="qr-img" src="" alt="QR Code PIX">
+      </div>
+      <div class="aviso-pix">
+        <span style="font-weight:700;flex-shrink:0;">i</span>
+        <span>É normal aparecer <strong id="rec-nome2">o nome da empresa</strong> no seu banco.</span>
+      </div>
+      <div class="code-label-row">
+        <span>PIX Copia e Cola</span>
+        <button class="btn-inline" id="btn-inline" onclick="copiar()">Copiar</button>
+      </div>
+      <div class="code-box" id="pix-code" onclick="copiar()"></div>
+      <button class="btn-copiar" id="btn-copy" onclick="copiar()">Copiar código PIX</button>
+      <div class="aguardando"><div class="spinner"></div> Aguardando confirmação do pagamento...</div>
+    </div>
+    <div class="pago" id="pago">
+      <div class="pago-icon">&#10003;</div>
+      <h2 style="font-size:17px;font-weight:700;color:#16a34a;margin-bottom:8px;">Pagamento confirmado!</h2>
+      <p style="font-size:13px;color:#4b5563;line-height:1.6;">Nossa equipe vai falar com você por e-mail para emitir o seu CCMEI e começar os 30 dias de suporte. Os 2 bônus (Calendário do MEI e Planilha de Controle) vão junto.</p>
+    </div>
+  </div>
+</div>
+
+<div class="support-section">
+  <div class="support-card">
+    <p>Dúvidas ou precisa de ajuda? Entre em contato:</p>
+    <a href="mailto:contato@suporteccmei.com.br">contato@suporteccmei.com.br</a>
+  </div>
+</div>
+<div class="footer-text">Parceiro do Microempreendedor é um serviço <strong>privado</strong> de Empresarial Individual, CNPJ [CNPJ da empresa]. Sem vínculo com a Receita Federal ou órgãos públicos.</div>
+<script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var nome = p.get('nome') || '';
+  var cnpj = p.get('cnpj') || '';
+  var email = p.get('email') || '';
+  function fmtCnpj(r){
+    var d = (r||'').replace(/\D/g,'');
+    return d.length !== 14 ? (r||'') : d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  }
+  if(nome) {
+    document.getElementById('dp-nome').textContent = nome.toUpperCase();
+  }
+  if(cnpj) {
+    document.getElementById('dp-cnpj').textContent = fmtCnpj(cnpj);
+  }
+  if(email) {
+    document.getElementById('dp-email').textContent = email;
+  }
+})();
+</script>
+
+</body>
+</html>

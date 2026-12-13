@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Parceiro do Microempreendedor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Serviço privado de emissão do CCMEI com 30 dias de suporte por e-mail para o MEI.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f5f5f5; color: #111827; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: #005aa9; }
+    .topo-header { background: #fff; border-bottom: 1px solid #e0e0e0; height: 52px; display: flex; align-items: center; padding: 0 16px; justify-content: space-between; }
+    .topo-logo img { height: 30px; width: auto; }
+    .topo-header-right { display: flex; align-items: center; gap: 14px; }
+    .topo-icon { display: none; }
+    .btn-entrar { background: #1351B4; color: #fff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .menu-bar { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 9px 16px; font-size: 13px; color: #333; display: flex; align-items: center; gap: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .breadcrumb { background: #f8f8f8; border-bottom: 1px solid #e0e0e0; padding: 7px 16px; font-size: 12px; color: #555; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .breadcrumb a { color: #1351B4; }
+    .dados-block { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 12px 16px; margin: 12px; font-size: 14px; }
+    .dados-block p { margin-bottom: 3px; color: #333; }
+    .dados-block p:last-child { margin-bottom: 0; }
+    .dados-block strong { color: #1c1c1c; }
+    .hero-wrap { padding: 0 12px 12px; }
+    .hero-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; overflow: hidden; }
+    .hero-header { padding: 10px 14px 6px; font-size: 16px; font-weight: 700; color: #071D41; text-align: center; }
+    .carousel-container { position: relative; overflow: hidden; background: #f9fafb; }
+    .carousel-wrapper { display: flex; transition: transform 0.45s ease-in-out; will-change: transform; }
+    .carousel-slide { min-width: 100%; }
+    .carousel-slide img { width: 100%; height: auto; object-fit: cover; }
+    .carousel-indicators { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 10; }
+    .carousel-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.8); cursor: pointer; transition: all 0.3s; }
+    .carousel-dot.active { background: #fff; transform: scale(1.2); }
+    .main { padding: 0 12px; }
+    .panel { background: #fff; border: 1px solid #d4d4d4; border-radius: 2px; }
+    .panel-header { padding: 9px 12px; border-bottom: 1px solid #e5e5e5; background: #f9fafb; font-size: 13px; font-weight: 600; color: #1f2933; word-break: break-word; }
+    .panel-body { padding: 10px 12px 14px; font-size: 13px; }
+    .result-title { font-size: 13px; color: #374151; margin-bottom: 8px; }
+    .result-card { border: 1px solid #d4d4d4; background: #fdfdfd; }
+    .result-card-header { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; font-size: 13px; font-weight: 600; color: #1f2933; word-break: break-word; }
+    .field-row { display: flex; border-top: 1px solid #f1f1f1; }
+    .field-label { width: 42%; padding: 7px 8px; font-size: 11px; background: #f9fafb; color: #6b7280; text-transform: uppercase; flex-shrink: 0; word-break: break-word; }
+    .field-value { width: 58%; padding: 7px 8px; font-size: 12px; color: #111827; word-break: break-word; }
+    .cta-wrap { padding: 12px; }
+    .cta-card { background: #fff; border: 1px solid #d4d4d4; border-top: 3px solid #005aa9; border-radius: 0 0 4px 4px; padding: 18px 16px 20px; text-align: center; }
+    .cta-title { font-size: 16px; font-weight: 700; color: #071D41; margin-bottom: 6px; }
+    .cta-sub { font-size: 13px; color: #374151; margin-bottom: 16px; line-height: 1.6; }
+    .btn-blue { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 20px; border-radius: 999px; border: none; background: #005aa9; color: #fff; font-size: 15px; font-weight: 700; text-transform: uppercase; cursor: pointer; letter-spacing: .3px; -webkit-tap-highlight-color: transparent; }
+    .btn-blue:active { background: #004a8f; }
+    .cta-secure { margin-top: 10px; font-size: 11px; color: #6b7280; }
+    .cta-secure span { color: #005aa9; font-weight: 600; }
+    .logo-final { padding: 12px; text-align: center; }
+    .logo-final img { max-width: 100%; height: auto; display: inline-block; }
+    .support-section { padding: 0 12px 20px; }
+    .support-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; padding: 14px 16px; text-align: center; }
+    .support-card p { font-size: 13px; color: #374151; margin-bottom: 6px; }
+    .support-card a { font-size: 14px; font-weight: 700; color: #005aa9; text-decoration: underline; word-break: break-all; }
+    .footer-text { padding: 0 12px 24px; font-size: 11px; color: #6b7280; text-align: center; line-height: 1.6; }
+    @media (min-width: 768px) {
+      .topo-icon { display: inline-flex; }
+      .dados-block { margin: 14px 24px; }
+      .hero-wrap, .main, .cta-wrap, .logo-final, .support-section, .footer-text { max-width: 1100px; margin: 0 auto; }
+      .field-label { width: 40%; font-size: 11px; }
+      .field-value { width: 60%; font-size: 13px; }
+      .btn-blue { font-size: 16px; }
+      .topo-header, .menu-bar, .breadcrumb { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="topo-header">
+  <div class="topo-logo"><strong style="font-size:17px;color:#005aa9;">Parceiro do Microempreendedor</strong></div>
+  <div class="topo-header-right">
+    <span class="topo-icon" style="align-items:center;gap:4px;font-size:12px;color:#555;font-weight:600;">PT <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width:12px;height:12px;" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+    <span class="topo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="color:#1351B4;width:16px;height:16px;" fill="currentColor"><path d="M448 256c0-106-86-192-192-192V448c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></svg></span>
+    
+  </div>
+</div>
+<div class="menu-bar">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="color:#1351B4;width:15px;height:15px;flex-shrink:0;" fill="currentColor"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+  Emissão do CCMEI + 30 dias de suporte
+</div>
+<div class="breadcrumb">
+  <a href="index.html">Início</a> <span>›</span> <strong>Emissão do CCMEI + suporte</strong>
+</div>
+<div class="dados-block">
+  <p><strong>CNPJ:</strong> <span id="cnpj-display">00.000.000/0001-00</span></p>
+  <p><strong>Nome:</strong> <span id="nome-display">EMPREENDEDOR</span></p>
+  <p><strong>E-mail:</strong> <span data-email>email@exemplo.com</span></p>
+</div>
+<section class="hero-wrap">
+  <div class="hero-card">
+    <div class="hero-header">Parceiro do Microempreendedor</div>
+    <div class="carousel-container">
+      <div class="carousel-wrapper">
+        <div class="carousel-slide"><img src="imagens/atendimento.webp" alt=""></div>
+        <div class="carousel-slide"><img src="imagens/celular.webp" alt=""></div>
+        <div class="carousel-slide"><img src="imagens/mesa.webp" alt=""></div>
+        <div class="carousel-slide"><img src="imagens/solucoes-empresas.webp" alt="Soluções para Empresas"></div>
+        <div class="carousel-slide"><img src="imagens/semana-do-mei.webp" alt="Semana do MEI"></div>
+        <div class="carousel-slide"><img src="imagens/formulario-empresarial.webp" alt="Formulário Empresarial"></div>
+        <div class="carousel-slide"><img src="imagens/portal-servicos.webp" alt="Portal de Serviços Empresariais"></div>
+        <div class="carousel-slide"><img src="imagens/atencao-mei-golpe.webp" alt="Atenção MEI - Golpe"></div>
+      </div>
+      <div class="carousel-indicators">
+        <span class="carousel-dot active"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<main class="main">
+  <section class="panel">
+    <div class="panel-header">Dados do seu MEI – <span data-nome>EMPREENDEDOR</span></div>
+    <div class="panel-body">
+      <div class="result-title">Encontramos o seu MEI nos dados públicos de CNPJ.</div>
+      <div class="result-card">
+        <div class="result-card-header"><span data-nome>EMPREENDEDOR</span></div>
+        <div>
+          <div class="field-row"><div class="field-label">CNPJ</div><div class="field-value" data-cnpj>00.000.000/0000-00</div></div>
+          <div class="field-row"><div class="field-label">Titular</div><div class="field-value" data-nome>EMPREENDEDOR</div></div>
+          <div class="field-row"><div class="field-label">E-mail</div><div class="field-value" data-email>email@exemplo.com</div></div>
+          <div class="field-row"><div class="field-label">Data de abertura</div><div class="field-value" data-abertura>__/__/____</div></div>
+          <div class="field-row"><div class="field-label">Situação cadastral</div><div class="field-value">Ativa</div></div>
+          <div class="field-row"><div class="field-label">Tipo</div><div class="field-value">Microempreendedor Individual</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="cta-wrap" style="margin-top:12px;">
+  <div class="cta-card">
+    <div class="cta-title">Emissão do CCMEI + 30 dias de suporte</div>
+    <p class="cta-sub">Nossa equipe emite o seu <strong>Certificado de Condição de Microempreendedor Individual (CCMEI)</strong> e tira suas dúvidas por e-mail durante <strong>30 dias</strong>: nota fiscal, DAS e limite do MEI. + 2 bônus: <strong>Calendário do MEI</strong> e <strong>Planilha de Controle</strong>.</p>
+    <button type="button" class="btn-blue" onclick="irCheckout()">
+      <span>Emitir meu CCMEI</span> <span>&#8594;</span>
+    </button>
+  </div>
+</div>
+
+<div class="support-section">
+  <div class="support-card">
+    <p>Dúvidas ou precisa de ajuda? Entre em contato:</p>
+    <a href="mailto:contato@suporteccmei.com.br">contato@suporteccmei.com.br</a>
+  </div>
+</div>
+<div class="logo-final">
+  <img src="imagens/rodape-programas-mei.webp" alt="Programas para MEI">
+</div>
+<div class="footer-text">Parceiro do Microempreendedor é um serviço <strong>privado</strong> de Empresarial Individual, CNPJ [CNPJ da empresa]. Sem vínculo com a Receita Federal ou órgãos públicos.</div>
+<script>
+(function(){
+  var wrapper = document.querySelector('.carousel-wrapper');
+  var dots = document.querySelectorAll('.carousel-dot');
+  var total = 8; var atual = 0; var timer;
+  function ir(n){ atual = (n + total) % total; wrapper.style.transform = 'translateX(-' + (atual * 100) + '%)'; dots.forEach(function(d, i){ d.classList.toggle('active', i === atual); }); }
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ ir(i); clearInterval(timer); timer = setInterval(function(){ ir(atual + 1); }, 4000); }); });
+  timer = setInterval(function(){ ir(atual + 1); }, 4000);
+})();
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var nome = p.get('nome') || ''; var cnpj = p.get('cnpj') || ''; var abertura = p.get('abertura') || '';
+  function fmtCnpj(r){ var d = (r||'').replace(/\D/g,''); return d.length !== 14 ? (r||'') : d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5'); }
+  function fmtDate(r){ if(!r) return ''; if(/^\d{2}\/\d{2}\/\d{4}$/.test(r)) return r; var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(r); if(m) return m[3]+'/'+m[2]+'/'+m[1]; var d = new Date(r); return isNaN(d) ? r : d.toLocaleDateString('pt-BR'); }
+  if(nome) document.querySelectorAll('[data-nome]').forEach(function(el){ el.textContent = nome.toUpperCase(); });
+  if(cnpj) document.querySelectorAll('[data-cnpj]').forEach(function(el){ el.textContent = fmtCnpj(cnpj); });
+  if(abertura) document.querySelectorAll('[data-abertura]').forEach(function(el){ el.textContent = fmtDate(abertura); });
+  var elCnpj = document.getElementById('cnpj-display'); var elNome = document.getElementById('nome-display');
+  if(elCnpj && cnpj) elCnpj.textContent = fmtCnpj(cnpj);
+  var email=p.get('email')||''; if(email) document.querySelectorAll('[data-email]').forEach(function(el){ el.textContent = email; });
+  if(elNome && nome) elNome.textContent = nome.toUpperCase();
+})();
+function irCheckout(){
+  var p = new URLSearchParams(window.location.search);
+  var params = new URLSearchParams();
+  ['nome','cnpj','abertura','email','cidade','celular'].forEach(function(k){ var v = p.get(k); if(v) params.set(k, v); });
+  var params = new URLSearchParams();
+  ['nome','cnpj','abertura','email','cidade','celular'].forEach(function(k){
+    var v = p.get(k);
+    if(v) params.set(k, v);
+  });
+  window.location.href = 'checkout.html' + (params.toString() ? '?' + params.toString() : '');
+}
+</script>
+
+</body>
+</html>
