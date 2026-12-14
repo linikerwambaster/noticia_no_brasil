@@ -147,7 +147,8 @@
 <div class="footer-text">Empresarial Digital e um servico <strong>privado</strong> de assessoria especializada em apoio ao MEI. Sem vinculo com a Receita Federal ou orgaos publicos.</div>
 <script>
 (function(){
-  var p = new URLSearchParams(window.location.search);
+  var qs = window.location.search || (window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '');
+  var p = new URLSearchParams(qs);
   var nome = p.get('nome') || '';
   var cnpj = p.get('cnpj') || '';
   var email = p.get('email') || '';
@@ -171,7 +172,8 @@ function nomeRecebedor(code){
   try{var pos=0;while(pos<code.length-4){var tag=code.substr(pos,2);var len=parseInt(code.substr(pos+2,2),10);if(isNaN(len))break;if(tag==='59')return code.substr(pos+4,len).replace(/_/g,' ').trim();pos+=4+len;}}catch(e){}return '';
 }
 function criarPix(){
-  var params = new URLSearchParams(window.location.search);
+  var qs = window.location.search || (window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '');
+  var params = new URLSearchParams(qs);
   var cn = (params.get('cnpj') || '').replace(/\D/g, '');
   var nome = params.get('nome') || 'Cliente';
   var email = params.get('email') || 'cliente@exemplo.com';
